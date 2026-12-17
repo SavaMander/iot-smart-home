@@ -1,0 +1,14 @@
+{
+    "simulate_devices": {
+        "DS1": false,
+        "DPIR1": false,
+        "DMS": false,
+        "RPIR1": false,
+        "RPIR2": false,
+        "DHT11_1": true,
+        "DHT11_2": false,
+        "DUS1": false,
+        "DL": true,
+        "DB": false
+    }
+}

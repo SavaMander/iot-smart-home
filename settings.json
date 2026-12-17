@@ -1,0 +1,165 @@
+{
+  "DS1": {
+    "simulated": true,
+    "name": "Door Sensor",
+    "device": "PI1",
+    "pin": 17,
+    "delay": 10
+  },
+  "DMS": {
+    "simulated": true,
+    "code": "1234",
+    "row_pins": [25, 8, 7, 1],
+    "col_pins": [12, 16, 20, 21],
+    "keys": [
+      ["1", "2", "3", "A"],
+      ["4", "5", "6", "B"],
+      ["7", "8", "9", "C"],
+      ["*", "0", "#", "D"]
+    ]
+  },
+  "RPIR1": {
+    "simulated": true,
+    "pin": 22,
+    "device": "PI1",
+    "name": "Room PIR 1",
+    "delay": 5
+  },
+  "RPIR2": {
+    "simulated": true,
+    "pin": 26,
+    "device": "PI1",
+    "name": "Room PIR 2",
+    "delay": 5
+  },
+  "DPIR1": {
+    "simulated": true,
+    "pin": 27,
+    "device": "PI1",
+    "name": "Door Motion Sensor",
+    "delay": 5
+  },
+  "DL": {
+    "simulated": true,
+    "name": "Door Light",
+    "device": "PI1",
+    "pin": 16
+  },
+  "DUS1": {
+    "simulated": true,
+    "name": "Door Ultrasonic Sensor",
+    "device": "PI1",
+    "trigger_pin": 23,
+    "echo_pin": 24,
+    "delay": 1
+  },
+  "DB": {
+    "simulated": true,
+    "name": "Door Buzzer",
+    "device": "PI1",
+    "pin": 18
+  },
+  "BB": {
+    "simulated": true,
+    "name": "Bedroom Buzzer",
+    "device": "PI3",
+    "pin": 18
+  },
+  "RDHT1": {
+    "simulated": true,
+    "name": "Room DHT 1",
+    "device":"PI1",
+    "pin": 29
+  },
+  "RDHT2": {
+    "simulated": true,
+    "name": "Room DHT 2",
+    "device":"PI1",
+    "pin": 30
+  },
+  "GDHT": {
+    "simulated": true,
+    "name": "Garage DHT",
+    "pin": 22,
+    "device": "PI2"
+  },
+  "GLCD": {
+    "simulated": true,
+    "name": "Garage LCD",
+    "device": "PI2",
+    "pin": 3
+  },
+  "GSG": {
+    "simulated": true,
+    "name": "Gun Safe Gyro",
+    "device": "PI2",
+    "delay": 10
+  },
+  "DS2": {
+    "simulated": true,
+    "name": "Door Sensor 2",
+    "device": "PI2",
+    "pin": 17,
+    "delay": 10
+  },
+  "DUS2": {
+    "simulated": true,
+    "name": "Door Ultrasonic Sensor 2",
+    "device": "PI2",
+    "trigger_pin": 23,
+    "echo_pin": 24,
+    "delay": 1
+  },
+  "DPIR2": {
+    "simulated": true,
+    "pin": 26,
+    "device": "PI2",
+    "name": "Door Motion Sensor 2",
+    "delay": 5
+  },
+  "RPIR3": {
+    "simulated": true,
+    "pin": 27,
+    "device": "PI3",
+    "name": "Room PIR 3",
+    "delay": 5
+  },
+  "RPIR4": {
+    "simulated": true,
+    "pin": 23,
+    "device": "PI3",
+    "name": "Room PIR 4",
+    "delay": 5
+  },
+  "RDHT3": {
+    "simulated": true,
+    "name": "Room DHT 3",
+    "pin": 22,
+    "device": "PI2"
+  },
+  "RDHT4": {
+    "simulated": true,
+    "name": "Room DHT 4",
+    "pin": 18,
+    "device": "PI2"
+  },
+  "BIR": {
+    "simulated": true,
+    "name": "Bedroom Infrared Sensor",
+    "pin": 23,
+    "device": "PI3"
+  },
+  "B4SD": {
+    "simulated": true,
+    "name": "B4SD",
+    "device": "PI3"
+  },
+  "BRGB": {
+    "simulated": true,
+    "name": "Bedroom RGB",
+    "red_pin": 12,
+    "green_pin": 13,
+    "blue_pin": 19,
+    "device": "PI3"
+  }
+}

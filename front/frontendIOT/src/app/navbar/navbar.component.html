@@ -1,0 +1,12 @@
+<div id="main">
+    <div id="logo">
+        <h1><b>Smart Home</b></h1>
+    </div>
+    <button mat-button routerLink="pi1"><b>PI 1</b></button>
+    <button mat-button routerLink="pi2"><b>PI 2</b></button>
+    <button mat-button routerLink="pi3"><b>PI 3</b></button>
+    <button mat-button routerLink="status"><b>Status</b></button>
+    <div id="alarm-status" [ngClass]="{'alarm-on': alarmIsOn}">
+        <span *ngIf="alarmIsOn" style="color: red;transform: scale(4);"><b>ALARM IS ON</b></span>
+    </div>
+</div>

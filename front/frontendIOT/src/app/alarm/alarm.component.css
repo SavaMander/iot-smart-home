@@ -1,0 +1,49 @@
+.status-container {
+  font-family: sans-serif;
+  padding: 20px;
+  max-width: 700px;
+  min-width: 50%;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  display: flex;
+}
+
+.status-item {
+  margin-bottom: 20px;
+}
+
+.person-count {
+  font-size: 2em;
+  font-weight: bold;
+  color: blue;
+}
+
+.light-status.on {
+  color: green;
+  font-weight: bold;
+}
+
+.light-status.off {
+  color: red;
+}
+
+.light-timer {
+  font-size: 0.8em;
+  color: #666;
+}
+
+.alarm-controls {
+  display: flex;
+  flex-direction: column;
+}
+
+.alarm-settings {
+  margin-top: 3%;
+}
+
+.content-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+}

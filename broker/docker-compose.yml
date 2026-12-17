@@ -1,0 +1,66 @@
+# Removed 'version: "3.7"' as it's obsolete in modern Docker Compose (v2)
+
+services:
+  # mqtt5 eclipse-mosquitto
+  mqtt5:
+    image: eclipse-mosquitto:latest
+    container_name: mqtt5
+    ports:
+      - "1883:1883" # default mqtt port
+      - "9001:9001" # default mqtt port for websockets
+    volumes:
+      - mqtt5_config:/mosquitto/config:rw
+      - mqtt5_data:/mosquitto/data:rw
+      - mqtt5_log:/mosquitto/log:rw
+    networks:
+      - iot-network
+
+  # --- ADDED: InfluxDB Service ---
+  influxdb:
+    image: influxdb:2.7 # Using InfluxDB 2.x image
+    container_name: influxdb2 # You can name it 'influxdb' if you prefer, but 'influxdb2' makes it clear
+    ports:
+      - "8086:8086" # Expose InfluxDB UI/API to your host machine
+    volumes:
+      - influxdb_data:/var/lib/influxdb2 # Persistent volume for InfluxDB data
+      # Optional: You can uncomment the line below if you have an initial setup script
+      # - ./influxdb-init.sh:/docker-entrypoint-initdb.d/init.sh
+    environment:
+      # These variables configure the initial setup of InfluxDB 2.x
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=${DOCKER_INFLUXDB_INIT_USERNAME:-admin} # Use env var or default
+      - DOCKER_INFLUXDB_INIT_PASSWORD=${DOCKER_INFLUXDB_INIT_PASSWORD:-password} # Use env var or default
+      - DOCKER_INFLUXDB_INIT_ORG=${DOCKER_INFLUXDB_INIT_ORG:-IOTProjekat} # Your organization name
+      - DOCKER_INFLUXDB_INIT_BUCKET=${DOCKER_INFLUXDB_INIT_BUCKET:-iot} # Your default bucket
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=${DOCKER_INFLUXDB_INIT_ADMIN_TOKEN:-your_long_secure_token} # IMPORTANT: Use a strong, unique token here
+    networks:
+      - iot-network # Connect InfluxDB to the shared network
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - '3000:3000'
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on: # REINSTATED: Grafana now depends on InfluxDB (in Docker)
+      - influxdb
+    environment:
+      - GF_SECURITY_ADMIN_USER=${GRAFANA_USERNAME}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD}
+      - GF_SECURITY_ALLOW_EMBEDDING=true
+    networks:
+      - iot-network
+
+# --- TOP-LEVEL NETWORKS SECTION ---
+networks:
+  iot-network:
+    driver: bridge # This explicitly defines the custom network
+
+# --- TOP-LEVEL VOLUMES SECTION ---
+volumes:
+  mqtt5_config:
+  mqtt5_data:
+  mqtt5_log:
+  influxdb_data: # ADDED: Named volume for InfluxDB's persistent data
+  grafana_data:

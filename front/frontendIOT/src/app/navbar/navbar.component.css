@@ -1,0 +1,28 @@
+#main {
+    display: flex;
+    background-color: gainsboro;
+    height: 7%;
+    align-items: center;
+    gap: 10%;
+    width: 100%;
+}
+
+#logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #111217;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    margin-left: 1%;
+    margin-top: 1%;
+}
+
+.alarm-on {
+    animation: blinker 1s linear infinite;
+}
+
+@keyframes blinker {
+    50% {
+        opacity: 0;
+    }
+}

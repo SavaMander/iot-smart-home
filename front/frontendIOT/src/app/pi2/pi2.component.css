@@ -1,0 +1,10 @@
+#main {
+    display: flexbox;
+    justify-content: center;
+    gap: 10%;
+    background-color: #111217;
+}
+
+iframe {
+    margin-left: 10%;
+}

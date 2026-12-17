@@ -1,0 +1,34 @@
+<div id="main">
+<div class="content-wrapper">
+<mat-card class="status-container">
+  <h2>Status</h2>
+
+  <div class="status-item">
+    <h3>Number of persons in object:</h3>
+    <p class="person-count">{{ personCount }}</p>
+  </div>
+
+  <div class="alarm-controls">
+    <mat-form-field appearance="fill">
+      <mat-label>Enter PIN Code</mat-label>
+      <input matInput type="password" [(ngModel)]="pinCode">
+    </mat-form-field>
+    <button mat-raised-button color="warn" (click)="turnOffAlarmWithPin()">
+      Activate/Deactivate Alarm System
+    </button>
+  </div>
+  <div class="alarm-settings">
+    <h2>Set Bedroom buzzer</h2>
+      <h3>Pick a time</h3>
+      <div style="display: flex; gap: 5%;">
+      <input type="time" id="alarmTime" [(ngModel)]="alarmTime">
+      <button mat-raised-button color="primary" (click)="setAlarm()">Set Buzzer</button>
+      <button mat-raised-button color="warn" (click)="stopAlarm()">Turn Off Buzzer</button>
+      </div>
+  </div>
+</mat-card>
+<div style="margin-top: 2%;">
+<iframe src="http://localhost:3000/d-solo/fd10b0f9-bc38-4af1-82c2-8e7a10f2fdea/iot?orgId=1&from=now-10m&to=now&timezone=browser&refresh=5s&panelId=18&__feature.dashboardSceneSolo=true" width="700" height="500" frameborder="0"></iframe>
+</div>
+</div>
+</div>
